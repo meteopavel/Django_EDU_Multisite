@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-11-26T13:47:09.193837+00:00",
+  "generated_at": "2026-12-01T12:28:40.404942+00:00",
   "generator": "tools/extract_api_map.py",
   "targets": [
     "content",
