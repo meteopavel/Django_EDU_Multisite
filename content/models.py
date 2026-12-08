@@ -200,17 +200,24 @@ class MenuItem(models.Model):
 def process_news_image(field_file) -> bool:
     """Приводит изображение к размеру не более 1000 px по большей стороне, PNG конвертирует в JPEG.
 
+    Разворачивает картинку по EXIF-ориентации: телефонные снимки хранят поворот
+    метаданными, а при пересборке файла метаданные теряются и фото остаётся
+    лежащим на боку.
+
     Возвращает True, если файл переименован (PNG → JPG) и поле нужно пересохранить в БД.
     """
     import io
     import os
-    from PIL import Image as PilImage
+    from PIL import Image as PilImage, ImageOps
     path = field_file.path
     img = PilImage.open(path)
     orig_fmt = img.format or 'JPEG'
+    transposed = ImageOps.exif_transpose(img)
+    need_rotate = transposed is not img
+    img = transposed
     need_resize = max(img.width, img.height) > 1000
     need_convert = orig_fmt.upper() == 'PNG'
-    if not (need_resize or need_convert):
+    if not (need_resize or need_convert or need_rotate):
         return False
     if need_resize:
         ratio = 1000 / max(img.width, img.height)

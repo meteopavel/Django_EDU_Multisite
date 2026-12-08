@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-08T04:21:02.932561+00:00",
+  "generated_at": "2026-12-08T04:27:05.342963+00:00",
   "generator": "tools/extract_api_map.py",
   "targets": [
     "content",
@@ -881,8 +881,8 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 250,
-              "end_lineno": 253
+              "lineno": 257,
+              "end_lineno": 260
             },
             {
               "name": "__str__",
@@ -891,12 +891,12 @@
               "summary": "Возвращает описание изображения или его идентификатор.",
               "kind": "method",
               "decorators": [],
-              "lineno": 255,
-              "end_lineno": 257
+              "lineno": 262,
+              "end_lineno": 264
             }
           ],
-          "lineno": 237,
-          "end_lineno": 257
+          "lineno": 244,
+          "end_lineno": 264
         },
         {
           "name": "News",
@@ -917,8 +917,8 @@
               "summary": "Возвращает заголовок новости.",
               "kind": "method",
               "decorators": [],
-              "lineno": 282,
-              "end_lineno": 284
+              "lineno": 289,
+              "end_lineno": 291
             },
             {
               "name": "save",
@@ -927,12 +927,12 @@
               "summary": "Сохраняет новость и при необходимости заполняет дату публикации.",
               "kind": "method",
               "decorators": [],
-              "lineno": 286,
-              "end_lineno": 292
+              "lineno": 293,
+              "end_lineno": 299
             }
           ],
-          "lineno": 260,
-          "end_lineno": 292
+          "lineno": 267,
+          "end_lineno": 299
         },
         {
           "name": "DocumentCategory",
@@ -953,12 +953,12 @@
               "summary": "Возвращает название категории.",
               "kind": "method",
               "decorators": [],
-              "lineno": 307,
-              "end_lineno": 309
+              "lineno": 314,
+              "end_lineno": 316
             }
           ],
-          "lineno": 295,
-          "end_lineno": 309
+          "lineno": 302,
+          "end_lineno": 316
         },
         {
           "name": "Document",
@@ -975,7 +975,7 @@
               "name": "DOCUMENT_TYPE_CHOICES",
               "annotation": "list[tuple[str, str]]",
               "value_repr": "[('file', 'Файл (PDF/изображение)'), ('external', 'Внешняя ссылка'), ('info', 'Информационный пункт (без файла)')]",
-              "lineno": 315
+              "lineno": 322
             }
           ],
           "methods": [
@@ -986,8 +986,8 @@
               "summary": "Возвращает название документа и подразделение.",
               "kind": "method",
               "decorators": [],
-              "lineno": 340,
-              "end_lineno": 342
+              "lineno": 347,
+              "end_lineno": 349
             },
             {
               "name": "get_display_url",
@@ -996,8 +996,8 @@
               "summary": "Возвращает URL файла или внешней ссылки для отображения.",
               "kind": "method",
               "decorators": [],
-              "lineno": 344,
-              "end_lineno": 350
+              "lineno": 351,
+              "end_lineno": 357
             },
             {
               "name": "is_external",
@@ -1006,8 +1006,8 @@
               "summary": "Проверяет, является ли документ внешней ссылкой.",
               "kind": "method",
               "decorators": [],
-              "lineno": 352,
-              "end_lineno": 354
+              "lineno": 359,
+              "end_lineno": 361
             },
             {
               "name": "is_info_only",
@@ -1016,8 +1016,8 @@
               "summary": "Проверяет, является ли документ информационным пунктом без файла.",
               "kind": "method",
               "decorators": [],
-              "lineno": 356,
-              "end_lineno": 358
+              "lineno": 363,
+              "end_lineno": 365
             },
             {
               "name": "save",
@@ -1026,12 +1026,12 @@
               "summary": "Сохраняет документ и автоматически определяет тип загруженного файла.",
               "kind": "method",
               "decorators": [],
-              "lineno": 360,
-              "end_lineno": 372
+              "lineno": 367,
+              "end_lineno": 379
             }
           ],
-          "lineno": 312,
-          "end_lineno": 372
+          "lineno": 319,
+          "end_lineno": 379
         },
         {
           "name": "Material",
@@ -1052,12 +1052,12 @@
               "summary": "Возвращает заголовок материала.",
               "kind": "method",
               "decorators": [],
-              "lineno": 388,
-              "end_lineno": 390
+              "lineno": 395,
+              "end_lineno": 397
             }
           ],
-          "lineno": 375,
-          "end_lineno": 390
+          "lineno": 382,
+          "end_lineno": 397
         },
         {
           "name": "ContentBlock",
@@ -1074,7 +1074,7 @@
               "name": "BLOCK_TYPES",
               "annotation": "list[tuple[str, str]]",
               "value_repr": "[('heading', 'Заголовок'), ('paragraph', 'Абзац'), ('list', 'Список'), ('image', 'Изображение'), ('video', 'Видео'), ('quote', 'Цитата'), ('documents', 'Документы')]",
-              "lineno": 396
+              "lineno": 403
             }
           ],
           "methods": [
@@ -1085,12 +1085,12 @@
               "summary": "Возвращает краткое представление блока материала.",
               "kind": "method",
               "decorators": [],
-              "lineno": 414,
-              "end_lineno": 416
+              "lineno": 421,
+              "end_lineno": 423
             }
           ],
-          "lineno": 393,
-          "end_lineno": 416
+          "lineno": 400,
+          "end_lineno": 423
         },
         {
           "name": "ExamInfo",
@@ -1111,8 +1111,8 @@
               "summary": "Возвращает номер группы и дату экзамена в ГИБДД.",
               "kind": "method",
               "decorators": [],
-              "lineno": 435,
-              "end_lineno": 437
+              "lineno": 442,
+              "end_lineno": 444
             },
             {
               "name": "gathering_time",
@@ -1123,8 +1123,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 440,
-              "end_lineno": 446
+              "lineno": 447,
+              "end_lineno": 453
             },
             {
               "name": "is_expired",
@@ -1133,8 +1133,8 @@
               "summary": "Проверяет, прошла ли дата экзамена в ГИБДД.",
               "kind": "method",
               "decorators": [],
-              "lineno": 448,
-              "end_lineno": 453
+              "lineno": 455,
+              "end_lineno": 460
             },
             {
               "name": "should_be_visible",
@@ -1143,12 +1143,12 @@
               "summary": "Проверяет, должна ли запись отображаться как актуальная.",
               "kind": "method",
               "decorators": [],
-              "lineno": 455,
-              "end_lineno": 457
+              "lineno": 462,
+              "end_lineno": 464
             }
           ],
-          "lineno": 419,
-          "end_lineno": 457
+          "lineno": 426,
+          "end_lineno": 464
         },
         {
           "name": "Announcement",
@@ -1169,12 +1169,12 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 489,
-              "end_lineno": 490
+              "lineno": 496,
+              "end_lineno": 497
             }
           ],
-          "lineno": 460,
-          "end_lineno": 490
+          "lineno": 467,
+          "end_lineno": 497
         },
         {
           "name": "ClassSession",
@@ -1195,12 +1195,12 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 514,
-              "end_lineno": 515
+              "lineno": 521,
+              "end_lineno": 522
             }
           ],
-          "lineno": 493,
-          "end_lineno": 515
+          "lineno": 500,
+          "end_lineno": 522
         },
         {
           "name": "PricingPlan",
@@ -1221,8 +1221,8 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 547,
-              "end_lineno": 548
+              "lineno": 554,
+              "end_lineno": 555
             },
             {
               "name": "has_promo_theory",
@@ -1233,8 +1233,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 551,
-              "end_lineno": 552
+              "lineno": 558,
+              "end_lineno": 559
             },
             {
               "name": "effective_practice_price",
@@ -1245,8 +1245,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 555,
-              "end_lineno": 559
+              "lineno": 562,
+              "end_lineno": 566
             },
             {
               "name": "total_mkpp",
@@ -1257,8 +1257,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 562,
-              "end_lineno": 563
+              "lineno": 569,
+              "end_lineno": 570
             },
             {
               "name": "total_akpp",
@@ -1269,24 +1269,24 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 566,
-              "end_lineno": 567
+              "lineno": 573,
+              "end_lineno": 574
             }
           ],
-          "lineno": 518,
-          "end_lineno": 567
+          "lineno": 525,
+          "end_lineno": 574
         }
       ],
       "functions": [
         {
           "name": "process_news_image",
           "signature": "process_news_image(field_file) -> bool",
-          "docstring": "Приводит изображение к размеру не более 1000 px по большей стороне, PNG конвертирует в JPEG.\n\nВозвращает True, если файл переименован (PNG → JPG) и поле нужно пересохранить в БД.",
+          "docstring": "Приводит изображение к размеру не более 1000 px по большей стороне, PNG конвертирует в JPEG.\n\nРазворачивает картинку по EXIF-ориентации: телефонные снимки хранят поворот\nметаданными, а при пересборке файла метаданные теряются и фото остаётся\nлежащим на боку.\n\nВозвращает True, если файл переименован (PNG → JPG) и поле нужно пересохранить в БД.",
           "summary": "Приводит изображение к размеру не более 1000 px по большей стороне, PNG конвертирует в JPEG.",
           "kind": "function",
           "decorators": [],
           "lineno": 200,
-          "end_lineno": 234
+          "end_lineno": 241
         }
       ],
       "constants": [
