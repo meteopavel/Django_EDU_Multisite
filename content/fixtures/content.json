@@ -5542,6 +5542,86 @@
   }
 },
 {
+  "model": "content.newsimage",
+  "pk": 765,
+  "fields": {
+    "news": 207,
+    "image": "news/gallery/dd-sad-01.jpg",
+    "description": "Воспитанники детского сада с тематическими подарками",
+    "order": 1
+  }
+},
+{
+  "model": "content.newsimage",
+  "pk": 766,
+  "fields": {
+    "news": 207,
+    "image": "news/gallery/dd-sad-02.jpg",
+    "description": "Беседа с детьми о правилах пешехода и пассажира",
+    "order": 2
+  }
+},
+{
+  "model": "content.newsimage",
+  "pk": 767,
+  "fields": {
+    "news": 207,
+    "image": "news/gallery/dd-sad-03.jpg",
+    "description": "Викторина по ПДД",
+    "order": 3
+  }
+},
+{
+  "model": "content.newsimage",
+  "pk": 768,
+  "fields": {
+    "news": 207,
+    "image": "news/gallery/dd-sad-04.jpg",
+    "description": "Просмотр мультфильма «Лукоша»",
+    "order": 4
+  }
+},
+{
+  "model": "content.newsimage",
+  "pk": 769,
+  "fields": {
+    "news": 208,
+    "image": "news/gallery/dd-school-01.jpg",
+    "description": "Первоклассники Пивоваровской школы с тематическими подарками",
+    "order": 1
+  }
+},
+{
+  "model": "content.newsimage",
+  "pk": 770,
+  "fields": {
+    "news": 208,
+    "image": "news/gallery/dd-school-02.jpg",
+    "description": "Урок «Дорожной безопасности» в классе",
+    "order": 2
+  }
+},
+{
+  "model": "content.newsimage",
+  "pk": 771,
+  "fields": {
+    "news": 208,
+    "image": "news/gallery/dd-school-03.jpg",
+    "description": "Разговор о частях автомобиля и двигателе",
+    "order": 3
+  }
+},
+{
+  "model": "content.newsimage",
+  "pk": 772,
+  "fields": {
+    "news": 208,
+    "image": "news/gallery/dd-school-04.jpg",
+    "description": "Школьники на уроке",
+    "order": 4
+  }
+},
+{
   "model": "content.news",
   "pk": 66,
   "fields": {
@@ -8246,6 +8326,44 @@
     "is_partner_news": false,
     "is_active": true,
     "created_at": "2026-11-04T10:03:00Z",
+    "departments": [
+      1
+    ]
+  }
+},
+{
+  "model": "content.news",
+  "pk": 207,
+  "fields": {
+    "joomla_id": null,
+    "title": "Урок «Дорожной безопасности» для воспитанников детского сада",
+    "slug": "urok-dorozhnoj-bezopasnosti-detskij-sad-2026",
+    "preview_text": "Иркутское региональное отделение ВОА в рамках проекта с «ЛЛК Лукойл» провело урок «Дорожной безопасности» для воспитанников Пивоваровского детского сада.",
+    "content": "Иркутское региональное отделение Всероссийского общества автомобилистов, в рамках совместного проекта компании «ЛЛК Лукойл» и Всероссийского общества автомобилистов, провели урок «Дорожной безопасности» для воспитанников детского сада \"Пивоваровский детский сад\". Во время урока ребята повторили правила безопасности пешехода и пассажира, поучаствовали в викторине по ПДД, посмотрели мультик о правилах безопасного поведения на дороге «Лукоша». По окончании мероприятия детям вручили тематические подарки.",
+    "main_image": "news/gallery/dd-sad-01.jpg",
+    "video": "",
+    "is_partner_news": false,
+    "is_active": true,
+    "created_at": "2026-12-08T05:03:00Z",
+    "departments": [
+      1
+    ]
+  }
+},
+{
+  "model": "content.news",
+  "pk": 208,
+  "fields": {
+    "joomla_id": null,
+    "title": "Урок «Дорожной безопасности» для первоклассников",
+    "slug": "urok-dorozhnoj-bezopasnosti-pervoklassniki-2026",
+    "preview_text": "Иркутское региональное отделение ВОА в рамках проекта с «ЛЛК Лукойл» провело урок «Дорожной безопасности» для учеников 1 класса Пивоваровской школы.",
+    "content": "Иркутское региональное отделение Всероссийского общества автомобилистов, в рамках совместного проекта компании «ЛЛК Лукойл» и Всероссийского общества автомобилистов, провели урок «Дорожной безопасности» для учеников 1 класса в МОУ ИРМО \"Пивоваровская СОШ\". Во время урока ребята повторили правила безопасности пешехода и пассажира, узнали основные части автомобиля и поговорили о «сердце машины» - двигателе. По окончании лекции ребятам вручили тематические подарки. Школьники получили массу положительных эмоций.",
+    "main_image": "news/gallery/dd-school-01.jpg",
+    "video": "",
+    "is_partner_news": false,
+    "is_active": true,
+    "created_at": "2026-12-08T05:03:00Z",
     "departments": [
       1
     ]
