@@ -767,9 +767,121 @@ function attachYearHandlers(deptSlug) {
     });
 }
 
+/* === special-version.js === */
+// Собственная «версия для слабовидящих» (размер шрифта, цветовая схема,
+// изображения, «обычная версия»). Без сторонних скриптов: раньше виджет
+// грузился с lidrekon.ru, прятал <html> до загрузки и задерживал страницу.
+// Настройки хранятся в localStorage; до отрисовки их применяет инлайн-скрипт в base.html.
+const SPECIAL_VERSION_KEY = 'specialVersion';
+const SPECIAL_VERSION_DEFAULTS = {enabled: true, font: 1, scheme: 'bw', images: true};
+
+function readSpecialVersion() {
+    try {
+        return JSON.parse(localStorage.getItem(SPECIAL_VERSION_KEY) || 'null');
+    } catch (e) {
+        return null;
+    }
+}
+
+// Выключенные картинки прячем: src заменяем прозрачной заглушкой (без неё
+// браузер рисует значок «битой картинки»), а рядом выводим alt отдельным
+// текстом. Снятый src держим в data-special-src, чтобы вернуть.
+const BLANK_IMAGE = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+function toggleSpecialImages(show) {
+    document.documentElement.classList.toggle('special-noimages', !show);
+    document.querySelectorAll('img').forEach((img) => {
+        const next = img.nextElementSibling;
+        const altNode = next && next.classList.contains('special-img-alt') ? next : null;
+        if (show) {
+            if (img.dataset.specialSrc !== undefined) {
+                img.setAttribute('src', img.dataset.specialSrc);
+                delete img.dataset.specialSrc;
+            }
+            img.classList.remove('special-img-off');
+            if (altNode) altNode.remove();
+        } else if (img.getAttribute('src') && !img.getAttribute('src').startsWith('data:')) {
+            img.dataset.specialSrc = img.getAttribute('src');
+            img.setAttribute('src', BLANK_IMAGE);
+            img.classList.add('special-img-off');
+            if (img.alt && !altNode) {
+                const altText = document.createElement('span');
+                altText.className = 'special-img-alt';
+                altText.textContent = img.alt;
+                img.after(altText);
+            }
+        }
+    });
+}
+
+function applySpecialVersion(state) {
+    const enabled = Boolean(state && state.enabled);
+    const classList = document.documentElement.classList;
+    classList.toggle('special', enabled);
+    document.querySelectorAll('#special-panel [data-special]').forEach((control) => {
+        const {special: name, value} = control.dataset;
+        let active = false;
+        if (name === 'font') {
+            classList.remove(`special-font-${value}`);
+            active = enabled && String(state.font) === value;
+        } else if (name === 'scheme') {
+            classList.remove(`special-scheme-${value}`);
+            active = enabled && state.scheme === value;
+        } else if (name === 'images') {
+            active = enabled && (state.images !== false) === (value === 'on');
+        }
+        control.setAttribute('aria-pressed', String(active));
+    });
+    if (!enabled) {
+        toggleSpecialImages(true);
+        return;
+    }
+    classList.add(`special-font-${state.font}`, `special-scheme-${state.scheme}`);
+    toggleSpecialImages(state.images !== false);
+}
+
+function saveSpecialVersion(patch) {
+    const state = Object.assign({}, SPECIAL_VERSION_DEFAULTS, readSpecialVersion() || {}, patch);
+    try {
+        localStorage.setItem(SPECIAL_VERSION_KEY, JSON.stringify(state));
+    } catch (e) {}
+    applySpecialVersion(state);
+}
+
+function initSpecialVersion() {
+    const panel = document.getElementById('special-panel');
+    const button = document.getElementById('specialButton');
+    if (!panel || !button) return;
+    button.addEventListener('click', (e) => {
+        e.preventDefault();
+        saveSpecialVersion({enabled: true});
+    });
+    panel.addEventListener('click', (e) => {
+        const control = e.target.closest('[data-special]');
+        if (!control) return;
+        const {special: name, value} = control.dataset;
+        if (name === 'quit') {
+            try {
+                localStorage.removeItem(SPECIAL_VERSION_KEY);
+            } catch (e) {}
+            applySpecialVersion(null);
+            return;
+        }
+        saveSpecialVersion({[name]: name === 'images' ? value === 'on' : value});
+    });
+    // Карточки новостей и документов подгружаются AJAX — обрабатываем и их картинки.
+    if ('MutationObserver' in window) {
+        new MutationObserver(() => {
+            if (document.documentElement.classList.contains('special-noimages')) toggleSpecialImages(false);
+        }).observe(document.body, {childList: true, subtree: true});
+    }
+    applySpecialVersion(readSpecialVersion());
+}
+
 /* === bootstrap === */
 document.addEventListener('DOMContentLoaded', () => {
     initModal();
+    initSpecialVersion();
     if (document.querySelector('[data-accordion-group="education-accordion"]')) {initEducation();}
     if (document.querySelector('[data-accordion-group="material-cards"]')) {initMaterials();}
     if (document.getElementById('news-content-container')) {initNews();}

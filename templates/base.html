@@ -15,10 +15,22 @@
     {% if debug %}
       <script src="http://127.0.0.1:35729/livereload.js"></script>
     {% endif %}
-    <script src="https://lidrekon.ru/slep/js/jquery.js"></script>
-    <script src="https://lidrekon.ru/slep/js/uhpv-full.min.js"></script>
+    <script>
+        // Версия для слабовидящих: применяем сохранённые настройки до первой
+        // отрисовки, чтобы страница не мигала. Панель и обработчики — в app.js.
+        (function () {
+            try {
+                var state = JSON.parse(localStorage.getItem('specialVersion') || 'null');
+                if (!state || !state.enabled) return;
+                var classList = document.documentElement.classList;
+                classList.add('special', 'special-font-' + state.font, 'special-scheme-' + state.scheme);
+                if (state.images === false) classList.add('special-noimages');
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
+    {% include "content/layout/special_version.html" %}
     {% if department.slug == 'irkutsk' %}
     <script src="{% static 'js/metrika-irkutsk.js' %}?v={{ STATIC_VERSION }}"></script>
     <noscript><div><img src="https://mc.yandex.ru/watch/34367970" style="position:absolute; left:-9999px;" alt="" /></div></noscript>

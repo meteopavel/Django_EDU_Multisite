@@ -1487,3 +1487,170 @@ nav .content__layout {
     color: #ccc;
     font-size: 16px;
 }
+
+/* === special-version.css === */
+/* Собственная «версия для слабовидящих». Классы на <html>: special,
+ * special-font-1..3, special-scheme-bw|wb|blue, special-noimages.
+ * Правила .special для карт в начале файла — тоже часть режима. */
+
+.special {
+    --font-size-default: 22px;
+    --font-size-small: 18px;
+    --font-size-h1: 28px;
+    --font-size-h2: 28px;
+    --font-size-h3: 26px;
+    --font-size-h4: 22px;
+    --special-bg: #FFFFFF;
+    --special-fg: #000000;
+}
+
+.special.special-font-2 {
+    --font-size-default: 26px;
+    --font-size-small: 22px;
+    --font-size-h1: 32px;
+    --font-size-h2: 32px;
+    --font-size-h3: 30px;
+    --font-size-h4: 26px;
+}
+
+.special.special-font-3 {
+    --font-size-default: 30px;
+    --font-size-small: 26px;
+    --font-size-h1: 36px;
+    --font-size-h2: 36px;
+    --font-size-h3: 34px;
+    --font-size-h4: 30px;
+}
+
+.special.special-scheme-wb {
+    --special-bg: #000000;
+    --special-fg: #FFFFFF;
+}
+
+.special.special-scheme-blue {
+    --special-bg: #B8DCF7;
+    --special-fg: #0B2A6B;
+}
+
+/* Цветовую схему проводим по всем элементам, кроме картинок, карт и самой панели. */
+.special :not(#special-panel, #special-panel *, img, svg, iframe, video, .ymaps-2-1-79, .ymaps-2-1-79 *, #contacts__map *, .service-card-parking *) {
+    background-color: var(--special-bg) !important;
+    background-image: none !important;
+    color: var(--special-fg) !important;
+    border-color: var(--special-fg) !important;
+}
+
+/* В режиме версии кнопка-глаз в шапке не нужна: панель и так открыта. */
+.special .accessibility {
+    display: none;
+}
+
+.special-panel {
+    display: none;
+}
+
+.special .special-panel {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 10px 20px;
+    background-color: var(--special-bg);
+    color: var(--special-fg);
+    border-bottom: 2px solid var(--special-fg);
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    font-size: 18px;
+    line-height: 130%;
+}
+
+.special-panel__title {
+    font-weight: var(--font-weight-bold);
+}
+
+.special-panel__group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.special-panel button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px 12px;
+    border: 2px solid var(--special-fg);
+    border-radius: 4px;
+    background-color: var(--special-bg);
+    color: var(--special-fg);
+    font: inherit;
+    cursor: pointer;
+}
+
+.special-panel button[aria-pressed="true"] {
+    background-color: var(--special-fg);
+    color: var(--special-bg);
+}
+
+.special-panel button[data-special="scheme"] {
+    padding: 4px;
+    background-color: transparent;
+}
+
+/* Выбранная схема отмечается рамкой, а не инверсией: образец должен остаться своим цветом. */
+.special-panel button[data-special="scheme"][aria-pressed="true"] {
+    outline: 3px solid var(--special-fg);
+    outline-offset: 2px;
+    background-color: transparent;
+}
+
+.special-panel__swatch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 2px;
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+}
+
+.special-panel button[data-special="font"][data-value="1"] { font-size: 16px; }
+.special-panel button[data-special="font"][data-value="2"] { font-size: 20px; }
+.special-panel button[data-special="font"][data-value="3"] { font-size: 24px; }
+
+/* Выключенные картинки: вместо них показывается alt; декор без alt и <picture> скрываются. */
+.special-noimages picture {
+    display: none;
+}
+
+img.special-img-off {
+    width: auto !important;
+    height: auto !important;
+}
+
+img.special-img-off:not([alt]),
+img.special-img-off[alt=""] {
+    display: none;
+}
+
+/* Подпись вместо выключенной картинки (текст из alt, ставит app.js). */
+.special-img-alt {
+    display: block;
+    padding: 8px 0;
+}
+
+@media (max-width: 768px) {
+    /* На телефоне панель многострочная — не закрепляем, чтобы не съедать экран. */
+    .special .special-panel {
+        position: static;
+        gap: 6px 16px;
+        padding: 8px 12px;
+        font-size: 16px;
+    }
+
+    .special-panel__title {
+        display: none;
+    }
+}

@@ -1,0 +1,25 @@
+{% comment %}
+Панель «Версия для слабовидящих». Видна только при классе `special` на <html>
+(его ставит инлайн-скрипт в base.html и app.js). Обработчики — initSpecialVersion в app.js.
+{% endcomment %}
+<section id="special-panel" class="special-panel" aria-label="Настройки версии для слабовидящих">
+    <span class="special-panel__title">Версия для слабовидящих</span>
+    <div class="special-panel__group" role="group" aria-label="Размер шрифта">
+        <span>Шрифт:</span>
+        <button type="button" data-special="font" data-value="1" aria-label="Маленький шрифт" title="Маленький шрифт">А</button>
+        <button type="button" data-special="font" data-value="2" aria-label="Средний шрифт" title="Средний шрифт">А+</button>
+        <button type="button" data-special="font" data-value="3" aria-label="Большой шрифт" title="Большой шрифт">А++</button>
+    </div>
+    <div class="special-panel__group" role="group" aria-label="Цветовая схема">
+        <span>Цвет:</span>
+        <button type="button" data-special="scheme" data-value="bw" aria-label="Цвет черным по белому" title="Цвет черным по белому"><span class="special-panel__swatch" style="background-color: #FFFFFF; color: #000000;">Ц</span></button>
+        <button type="button" data-special="scheme" data-value="wb" aria-label="Цвет белым по черному" title="Цвет белым по черному"><span class="special-panel__swatch" style="background-color: #000000; color: #FFFFFF;">Ц</span></button>
+        <button type="button" data-special="scheme" data-value="blue" aria-label="Цвет темно-синим по голубому" title="Цвет темно-синим по голубому"><span class="special-panel__swatch" style="background-color: #B8DCF7; color: #0B2A6B;">Ц</span></button>
+    </div>
+    <div class="special-panel__group" role="group" aria-label="Изображения">
+        <span>Изображения:</span>
+        <button type="button" data-special="images" data-value="on" aria-label="Показывать изображения" title="Показывать изображения">Вкл</button>
+        <button type="button" data-special="images" data-value="off" aria-label="Не показывать изображения" title="Не показывать изображения">Выкл</button>
+    </div>
+    <button type="button" class="special-panel__quit" data-special="quit" title="Вернуть обычную версию сайта">Обычная версия</button>
+</section>
