@@ -7,7 +7,12 @@
             <div class="promo-card">
                 {% if ann.image %}
                 <div class="promo-card__image">
-                    <img src="{{ ann.image|versioned_url }}" alt="{{ ann.title }}">
+                    {% with webp=ann.image|webp_url %}
+                    <picture>
+                        {% if webp %}<source type="image/webp" srcset="{{ webp }}">{% endif %}
+                        <img src="{{ ann.image|versioned_url }}" alt="{{ ann.title }}" fetchpriority="high" decoding="async">
+                    </picture>
+                    {% endwith %}
                 </div>
                 {% endif %}
                 <div class="promo-card__body">

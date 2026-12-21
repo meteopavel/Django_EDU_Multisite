@@ -241,6 +241,37 @@ def process_news_image(field_file) -> bool:
     return False
 
 
+def make_webp_copy(field_file, variant: str = 'card') -> bool:
+    """Создаёт WebP-копию картинки рядом с оригиналом, сам оригинал не трогает.
+
+    variant='card' — копия для карточек: не шире 800 px по большей стороне,
+    файл '<имя>.card.webp'. variant='full' — копия в исходном размере, файл
+    '<имя>.webp' (баннеры акций). Оригинал остаётся для подробных страниц и
+    как запасной вариант в шаблоне (фильтр webp_url).
+
+    Возвращает True, если копия создана. Без поддержки WebP в Pillow или для
+    не-изображения молча возвращает False — шаблон покажет оригинал.
+    """
+    import os
+    from PIL import Image as PilImage, features
+    if not field_file or not features.check('webp'):
+        return False
+    try:
+        img = PilImage.open(field_file.path)
+        img.load()
+    except (OSError, ValueError, NotImplementedError):
+        return False
+    if variant == 'card' and max(img.size) > 800:
+        ratio = 800 / max(img.size)
+        img = img.resize((round(img.width * ratio), round(img.height * ratio)), PilImage.LANCZOS)
+    has_alpha = img.mode in ('RGBA', 'LA', 'PA') or (img.mode == 'P' and 'transparency' in img.info)
+    if img.mode not in (('RGBA',) if has_alpha else ('RGB', 'L')):
+        img = img.convert('RGBA' if has_alpha else 'RGB')
+    target = os.path.splitext(field_file.path)[0] + ('.card.webp' if variant == 'card' else '.webp')
+    img.save(target, format='WEBP', quality=80, method=6)
+    return True
+
+
 class NewsImage(models.Model):
     """Изображение галереи, связанное с новостью."""
 
@@ -297,8 +328,10 @@ class News(models.Model):
         super().save(*args, **kwargs)
         if self.main_image and process_news_image(self.main_image):
             News.objects.filter(pk=self.pk).update(main_image=self.main_image.name)
+        if self.main_image:
+            make_webp_copy(self.main_image, 'card')
 
-
+    
 class DocumentCategory(models.Model):
     """Категория документов для группировки и сортировки."""
 
@@ -495,6 +528,12 @@ class Announcement(models.Model):
 
     def __str__(self) -> str:
         return f'{self.department.name} — {self.title}'
+
+    def save(self, *args: Any, **kwargs: Any) -> None:
+        """Сохраняет объявление и обновляет WebP-копию картинки баннера."""
+        super().save(*args, **kwargs)
+        if self.image:
+            make_webp_copy(self.image, 'full')
 
 
 class ClassSession(models.Model):

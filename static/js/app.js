@@ -459,12 +459,32 @@ async function loadMaterial(container, materialSlug) {
 }
 
 /* === maps.js === */
+// API Яндекс.Карт тяжёлый (~0,9 МБ JS и секунды работы телефона), поэтому
+// грузится не при старте страницы, а когда карта (или карточка стоянки с
+// картой) приближается к видимой области.
+const MAPS_LAZY_MARGIN = '600px';
+
 function initMaps() {
-    if (window.yaMapsInitialized) return;
-    window.yaMapsInitialized = true;
     const contactsMap = document.getElementById('contacts__map');
     const serviceCards = document.querySelectorAll('.service-card-parking');
     if (!contactsMap && !serviceCards.length) return;
+    const targets = [contactsMap, ...serviceCards].filter(Boolean);
+    if (!('IntersectionObserver' in window)) {
+        loadYandexMaps(contactsMap, serviceCards);
+        return;
+    }
+    const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        loadYandexMaps(contactsMap, serviceCards);
+    }, {rootMargin: MAPS_LAZY_MARGIN});
+    targets.forEach((target) => observer.observe(target));
+}
+
+
+function loadYandexMaps(contactsMap, serviceCards) {
+    if (window.yaMapsInitialized) return;
+    window.yaMapsInitialized = true;
     const apiKey = window.APP_CONFIG?.YANDEX_MAPS_API_KEY || '';
     function initAllMaps() {
         initContactsMap(contactsMap);
@@ -498,6 +518,8 @@ function initContactsMap(contactsMap) {
             balloonContent: balloonText
         });
         myMap.geoObjects.add(myPlacemark);
+        contactsMap.classList.remove('map-placeholder');
+        contactsMap.querySelector('.contacts__map-placeholder')?.remove();
     });
 }
 

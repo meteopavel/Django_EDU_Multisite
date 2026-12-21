@@ -3,7 +3,7 @@
 
 Модуль содержит inclusion tag для вывода документов подразделения
 по выбранной секции с разделением на изображения и прочие документы,
-и фильтр версионирования URL медиа-файлов.
+фильтр версионирования URL медиа-файлов и фильтры URL WebP-копий картинок.
 """
 
 from __future__ import annotations
@@ -34,6 +34,37 @@ def versioned_url(field_file) -> str:
     except (NotImplementedError, ValueError, OSError):
         return url
     return f'{url}?v={mtime}'
+
+
+def _webp_copy_url(field_file, suffix: str) -> str:
+    """URL WebP-копии картинки с версией по mtime копии; '' — если копии нет."""
+    try:
+        copy_path = os.path.splitext(field_file.path)[0] + suffix
+        mtime = int(os.path.getmtime(copy_path))
+    except (NotImplementedError, ValueError, OSError):
+        return ''
+    name = os.path.splitext(field_file.name)[0] + suffix
+    return f'{field_file.storage.url(name)}?v={mtime}'
+
+
+@register.filter
+def webp_url(field_file, variant: str = '') -> str:
+    """URL WebP-копии картинки из /media/ ('', если копии нет).
+
+    variant='card' — копия для карточек ('<имя>.card.webp'), иначе полная
+    ('<имя>.webp'). Копии создаёт make_webp_copy в models.py.
+    """
+    if not field_file:
+        return ''
+    return _webp_copy_url(field_file, '.card.webp' if variant == 'card' else '.webp')
+
+
+@register.filter
+def card_url(field_file) -> str:
+    """URL картинки для карточки: WebP-копия, если она есть, иначе оригинал (с версией)."""
+    if not field_file:
+        return ''
+    return _webp_copy_url(field_file, '.card.webp') or versioned_url(field_file)
 
 
 @register.inclusion_tag('content/ajax/documents/documents_section.html')

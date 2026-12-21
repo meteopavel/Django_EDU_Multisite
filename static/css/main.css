@@ -1281,6 +1281,24 @@ nav .content__layout {
     overflow: hidden;
 }
 
+/* Заглушка, пока API Яндекс.Карт не загрузился: он грузится, когда карта
+ * приближается к экрану (initMaps в app.js). Контейнер карты не перекраиваем —
+ * только фон; текст — отдельный элемент, app.js убирает его после создания карты. */
+.contacts__map.map-placeholder {
+    position: relative;
+    background-color: #E3EAF5;
+}
+
+.contacts__map-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+    font-size: var(--font-size-small);
+}
+
 .contacts__info {
     display: flex;
     width: 50%;

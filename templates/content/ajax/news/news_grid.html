@@ -20,9 +20,9 @@
             <article class="news-card">
                 <div class="news-card__image">
                     {% if news.main_image %}
-                        <img src="{{ news.main_image|versioned_url }}" alt="{{ news.title }}">
+                        <img src="{{ news.main_image|card_url }}" alt="{{ news.title }}" loading="lazy" decoding="async">
                     {% else %}
-                        <img src="{% static 'img/placeholder.jpg' %}?v={{ STATIC_VERSION }}" alt="Без изображения">
+                        <img src="{% static 'img/placeholder.jpg' %}?v={{ STATIC_VERSION }}" alt="Без изображения" loading="lazy" decoding="async">
                     {% endif %}
                 </div>
                 <div class="news-card__content">

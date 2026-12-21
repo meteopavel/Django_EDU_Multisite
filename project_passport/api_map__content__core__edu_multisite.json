@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T06:04:05.804857+00:00",
+  "generated_at": "2026-12-21T06:14:24.100209+00:00",
   "generator": "tools/extract_api_map.py",
   "targets": [
     "content",
@@ -21,8 +21,8 @@
     "modules": 15,
     "classes": 38,
     "dataclasses": 0,
-    "functions": 26,
-    "methods": 45,
+    "functions": 30,
+    "methods": 46,
     "constants": 28
   },
   "modules": [
@@ -881,8 +881,8 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 257,
-              "end_lineno": 260
+              "lineno": 288,
+              "end_lineno": 291
             },
             {
               "name": "__str__",
@@ -891,12 +891,12 @@
               "summary": "Возвращает описание изображения или его идентификатор.",
               "kind": "method",
               "decorators": [],
-              "lineno": 262,
-              "end_lineno": 264
+              "lineno": 293,
+              "end_lineno": 295
             }
           ],
-          "lineno": 244,
-          "end_lineno": 264
+          "lineno": 275,
+          "end_lineno": 295
         },
         {
           "name": "News",
@@ -917,8 +917,8 @@
               "summary": "Возвращает заголовок новости.",
               "kind": "method",
               "decorators": [],
-              "lineno": 289,
-              "end_lineno": 291
+              "lineno": 320,
+              "end_lineno": 322
             },
             {
               "name": "save",
@@ -927,12 +927,12 @@
               "summary": "Сохраняет новость и при необходимости заполняет дату публикации.",
               "kind": "method",
               "decorators": [],
-              "lineno": 293,
-              "end_lineno": 299
+              "lineno": 324,
+              "end_lineno": 332
             }
           ],
-          "lineno": 267,
-          "end_lineno": 299
+          "lineno": 298,
+          "end_lineno": 332
         },
         {
           "name": "DocumentCategory",
@@ -953,12 +953,12 @@
               "summary": "Возвращает название категории.",
               "kind": "method",
               "decorators": [],
-              "lineno": 314,
-              "end_lineno": 316
+              "lineno": 347,
+              "end_lineno": 349
             }
           ],
-          "lineno": 302,
-          "end_lineno": 316
+          "lineno": 335,
+          "end_lineno": 349
         },
         {
           "name": "Document",
@@ -975,7 +975,7 @@
               "name": "DOCUMENT_TYPE_CHOICES",
               "annotation": "list[tuple[str, str]]",
               "value_repr": "[('file', 'Файл (PDF/изображение)'), ('external', 'Внешняя ссылка'), ('info', 'Информационный пункт (без файла)')]",
-              "lineno": 322
+              "lineno": 355
             }
           ],
           "methods": [
@@ -986,8 +986,8 @@
               "summary": "Возвращает название документа и подразделение.",
               "kind": "method",
               "decorators": [],
-              "lineno": 347,
-              "end_lineno": 349
+              "lineno": 380,
+              "end_lineno": 382
             },
             {
               "name": "get_display_url",
@@ -996,8 +996,8 @@
               "summary": "Возвращает URL файла или внешней ссылки для отображения.",
               "kind": "method",
               "decorators": [],
-              "lineno": 351,
-              "end_lineno": 357
+              "lineno": 384,
+              "end_lineno": 390
             },
             {
               "name": "is_external",
@@ -1006,8 +1006,8 @@
               "summary": "Проверяет, является ли документ внешней ссылкой.",
               "kind": "method",
               "decorators": [],
-              "lineno": 359,
-              "end_lineno": 361
+              "lineno": 392,
+              "end_lineno": 394
             },
             {
               "name": "is_info_only",
@@ -1016,8 +1016,8 @@
               "summary": "Проверяет, является ли документ информационным пунктом без файла.",
               "kind": "method",
               "decorators": [],
-              "lineno": 363,
-              "end_lineno": 365
+              "lineno": 396,
+              "end_lineno": 398
             },
             {
               "name": "save",
@@ -1026,12 +1026,12 @@
               "summary": "Сохраняет документ и автоматически определяет тип загруженного файла.",
               "kind": "method",
               "decorators": [],
-              "lineno": 367,
-              "end_lineno": 379
+              "lineno": 400,
+              "end_lineno": 412
             }
           ],
-          "lineno": 319,
-          "end_lineno": 379
+          "lineno": 352,
+          "end_lineno": 412
         },
         {
           "name": "Material",
@@ -1052,12 +1052,12 @@
               "summary": "Возвращает заголовок материала.",
               "kind": "method",
               "decorators": [],
-              "lineno": 395,
-              "end_lineno": 397
+              "lineno": 428,
+              "end_lineno": 430
             }
           ],
-          "lineno": 382,
-          "end_lineno": 397
+          "lineno": 415,
+          "end_lineno": 430
         },
         {
           "name": "ContentBlock",
@@ -1074,7 +1074,7 @@
               "name": "BLOCK_TYPES",
               "annotation": "list[tuple[str, str]]",
               "value_repr": "[('heading', 'Заголовок'), ('paragraph', 'Абзац'), ('list', 'Список'), ('image', 'Изображение'), ('video', 'Видео'), ('quote', 'Цитата'), ('documents', 'Документы')]",
-              "lineno": 403
+              "lineno": 436
             }
           ],
           "methods": [
@@ -1085,12 +1085,12 @@
               "summary": "Возвращает краткое представление блока материала.",
               "kind": "method",
               "decorators": [],
-              "lineno": 421,
-              "end_lineno": 423
+              "lineno": 454,
+              "end_lineno": 456
             }
           ],
-          "lineno": 400,
-          "end_lineno": 423
+          "lineno": 433,
+          "end_lineno": 456
         },
         {
           "name": "ExamInfo",
@@ -1111,8 +1111,8 @@
               "summary": "Возвращает номер группы и дату экзамена в ГИБДД.",
               "kind": "method",
               "decorators": [],
-              "lineno": 442,
-              "end_lineno": 444
+              "lineno": 475,
+              "end_lineno": 477
             },
             {
               "name": "gathering_time",
@@ -1123,8 +1123,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 447,
-              "end_lineno": 453
+              "lineno": 480,
+              "end_lineno": 486
             },
             {
               "name": "is_expired",
@@ -1133,8 +1133,8 @@
               "summary": "Проверяет, прошла ли дата экзамена в ГИБДД.",
               "kind": "method",
               "decorators": [],
-              "lineno": 455,
-              "end_lineno": 460
+              "lineno": 488,
+              "end_lineno": 493
             },
             {
               "name": "should_be_visible",
@@ -1143,12 +1143,12 @@
               "summary": "Проверяет, должна ли запись отображаться как актуальная.",
               "kind": "method",
               "decorators": [],
-              "lineno": 462,
-              "end_lineno": 464
+              "lineno": 495,
+              "end_lineno": 497
             }
           ],
-          "lineno": 426,
-          "end_lineno": 464
+          "lineno": 459,
+          "end_lineno": 497
         },
         {
           "name": "Announcement",
@@ -1169,12 +1169,22 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 496,
-              "end_lineno": 497
+              "lineno": 529,
+              "end_lineno": 530
+            },
+            {
+              "name": "save",
+              "signature": "save(self, *args: Any, **kwargs: Any) -> None",
+              "docstring": "Сохраняет объявление и обновляет WebP-копию картинки баннера.",
+              "summary": "Сохраняет объявление и обновляет WebP-копию картинки баннера.",
+              "kind": "method",
+              "decorators": [],
+              "lineno": 532,
+              "end_lineno": 536
             }
           ],
-          "lineno": 467,
-          "end_lineno": 497
+          "lineno": 500,
+          "end_lineno": 536
         },
         {
           "name": "ClassSession",
@@ -1195,12 +1205,12 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 521,
-              "end_lineno": 522
+              "lineno": 560,
+              "end_lineno": 561
             }
           ],
-          "lineno": 500,
-          "end_lineno": 522
+          "lineno": 539,
+          "end_lineno": 561
         },
         {
           "name": "PricingPlan",
@@ -1221,8 +1231,8 @@
               "summary": null,
               "kind": "method",
               "decorators": [],
-              "lineno": 554,
-              "end_lineno": 555
+              "lineno": 593,
+              "end_lineno": 594
             },
             {
               "name": "has_promo_theory",
@@ -1233,8 +1243,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 558,
-              "end_lineno": 559
+              "lineno": 597,
+              "end_lineno": 598
             },
             {
               "name": "effective_practice_price",
@@ -1245,8 +1255,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 562,
-              "end_lineno": 566
+              "lineno": 601,
+              "end_lineno": 605
             },
             {
               "name": "total_mkpp",
@@ -1257,8 +1267,8 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 569,
-              "end_lineno": 570
+              "lineno": 608,
+              "end_lineno": 609
             },
             {
               "name": "total_akpp",
@@ -1269,12 +1279,12 @@
               "decorators": [
                 "property"
               ],
-              "lineno": 573,
-              "end_lineno": 574
+              "lineno": 612,
+              "end_lineno": 613
             }
           ],
-          "lineno": 525,
-          "end_lineno": 574
+          "lineno": 564,
+          "end_lineno": 613
         }
       ],
       "functions": [
@@ -1287,6 +1297,16 @@
           "decorators": [],
           "lineno": 200,
           "end_lineno": 241
+        },
+        {
+          "name": "make_webp_copy",
+          "signature": "make_webp_copy(field_file, variant: str = 'card') -> bool",
+          "docstring": "Создаёт WebP-копию картинки рядом с оригиналом, сам оригинал не трогает.\n\nvariant='card' — копия для карточек: не шире 800 px по большей стороне,\nфайл '<имя>.card.webp'. variant='full' — копия в исходном размере, файл\n'<имя>.webp' (баннеры акций). Оригинал остаётся для подробных страниц и\nкак запасной вариант в шаблоне (фильтр webp_url).\n\nВозвращает True, если копия создана. Без поддержки WebP в Pillow или для\nне-изображения молча возвращает False — шаблон покажет оригинал.",
+          "summary": "Создаёт WebP-копию картинки рядом с оригиналом, сам оригинал не трогает.",
+          "kind": "function",
+          "decorators": [],
+          "lineno": 244,
+          "end_lineno": 272
         }
       ],
       "constants": [
@@ -1300,14 +1320,14 @@
       "stats": {
         "classes": 16,
         "dataclasses": 0,
-        "functions": 1,
-        "methods": 29,
+        "functions": 2,
+        "methods": 30,
         "constants": 1
       }
     },
     {
       "path": "content/templatetags/document_tags.py",
-      "module_docstring": "Шаблонные теги для работы с документами.\n\nМодуль содержит inclusion tag для вывода документов подразделения\nпо выбранной секции с разделением на изображения и прочие документы,\nи фильтр версионирования URL медиа-файлов.",
+      "module_docstring": "Шаблонные теги для работы с документами.\n\nМодуль содержит inclusion tag для вывода документов подразделения\nпо выбранной секции с разделением на изображения и прочие документы,\nфильтр версионирования URL медиа-файлов и фильтры URL WebP-копий картинок.",
       "module_summary": "Шаблонные теги для работы с документами.",
       "classes": [],
       "functions": [
@@ -1324,6 +1344,40 @@
           "end_lineno": 36
         },
         {
+          "name": "_webp_copy_url",
+          "signature": "_webp_copy_url(field_file, suffix: str) -> str",
+          "docstring": "URL WebP-копии картинки с версией по mtime копии; '' — если копии нет.",
+          "summary": "URL WebP-копии картинки с версией по mtime копии; '' — если копии нет.",
+          "kind": "function",
+          "decorators": [],
+          "lineno": 39,
+          "end_lineno": 47
+        },
+        {
+          "name": "webp_url",
+          "signature": "webp_url(field_file, variant: str = '') -> str",
+          "docstring": "URL WebP-копии картинки из /media/ ('', если копии нет).\n\nvariant='card' — копия для карточек ('<имя>.card.webp'), иначе полная\n('<имя>.webp'). Копии создаёт make_webp_copy в models.py.",
+          "summary": "URL WebP-копии картинки из /media/ ('', если копии нет).",
+          "kind": "function",
+          "decorators": [
+            "register.filter"
+          ],
+          "lineno": 51,
+          "end_lineno": 59
+        },
+        {
+          "name": "card_url",
+          "signature": "card_url(field_file) -> str",
+          "docstring": "URL картинки для карточки: WebP-копия, если она есть, иначе оригинал (с версией).",
+          "summary": "URL картинки для карточки: WebP-копия, если она есть, иначе оригинал (с версией).",
+          "kind": "function",
+          "decorators": [
+            "register.filter"
+          ],
+          "lineno": 63,
+          "end_lineno": 67
+        },
+        {
           "name": "documents_for_section",
           "signature": "documents_for_section(department: Department, section_slug: str) -> dict[str, Any]",
           "docstring": "Возвращает документы секции, разделённые на изображения и категории прочих файлов.",
@@ -1332,15 +1386,15 @@
           "decorators": [
             "register.inclusion_tag('content/ajax/documents/documents_section.html')"
           ],
-          "lineno": 40,
-          "end_lineno": 57
+          "lineno": 71,
+          "end_lineno": 88
         }
       ],
       "constants": [],
       "stats": {
         "classes": 0,
         "dataclasses": 0,
-        "functions": 2,
+        "functions": 5,
         "methods": 0,
         "constants": 0
       }

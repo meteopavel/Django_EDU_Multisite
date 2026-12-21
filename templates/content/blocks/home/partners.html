@@ -15,7 +15,7 @@
                            data-slug="{{ news_item.slug }}">
                             {% if news_item.main_image %}
                                 <div class="partner-card__image">
-                                    <img src="{{ news_item.main_image|versioned_url }}" alt="{{ news_item.title }}">
+                                    <img src="{{ news_item.main_image|card_url }}" alt="{{ news_item.title }}" loading="lazy" decoding="async">
                                 </div>
                             {% endif %}
                             <div class="partner-card__content">
