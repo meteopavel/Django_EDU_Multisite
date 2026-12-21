@@ -14756,6 +14756,30 @@
   }
 },
 {
+  "model": "content.examinfo",
+  "pk": 10,
+  "fields": {
+    "department": 2,
+    "group_number": 224,
+    "theory_date": "2026-12-22",
+    "practice_date": "2026-12-23",
+    "gibdd_date": "2026-12-29",
+    "gibdd_time": "08:45:00"
+  }
+},
+{
+  "model": "content.examinfo",
+  "pk": 11,
+  "fields": {
+    "department": 2,
+    "group_number": 225,
+    "theory_date": "2027-01-19",
+    "practice_date": "2027-01-20",
+    "gibdd_date": "2027-01-27",
+    "gibdd_time": "08:45:00"
+  }
+},
+{
   "model": "content.announcement",
   "pk": 3,
   "fields": {
