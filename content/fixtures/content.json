@@ -9597,25 +9597,6 @@
 },
 {
   "model": "content.document",
-  "pk": 64,
-  "fields": {
-    "title": "Программа развития на 2021-2024 года",
-    "document_type": "file",
-    "display_in_sections": [
-      "documents"
-    ],
-    "file": "documents/bratsk/Программа_развития_2024.pdf",
-    "external_url": "",
-    "file_type": "pdf",
-    "category": 7,
-    "department": 3,
-    "order": 30,
-    "is_active": true,
-    "created_at": "2025-11-24T12:33:06.272Z"
-  }
-},
-{
-  "model": "content.document",
   "pk": 65,
   "fields": {
     "title": "Предписание об устранении выявленных нарушений требований законодательства об образовании 2021 год",
