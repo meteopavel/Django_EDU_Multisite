@@ -14954,6 +14954,28 @@
   }
 },
 {
+  "model": "content.classsession",
+  "pk": 9,
+  "fields": {
+    "department": 2,
+    "subject": "psychology",
+    "date": "2027-01-17",
+    "time_start": "09:00:00",
+    "time_end": "10:30:00"
+  }
+},
+{
+  "model": "content.classsession",
+  "pk": 10,
+  "fields": {
+    "department": 2,
+    "subject": "medicine",
+    "date": "2027-01-21",
+    "time_start": "17:00:00",
+    "time_end": "19:00:00"
+  }
+},
+{
   "model": "content.pricingplan",
   "pk": 1,
   "fields": {
